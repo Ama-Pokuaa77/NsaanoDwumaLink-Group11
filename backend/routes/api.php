@@ -16,14 +16,18 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::get('/me', [AuthController::class, 'me']);
   Route::put('/artisan/profile', [ArtisanController::class, 'update'])->middleware('role:artisan');
   Route::post('/services', [ServiceController::class, 'store'])->middleware('role:artisan');
-  Route::put('/services/{service}', [ServiceController::class, 'update'])->middleware('role:artisan');
-  Route::delete('/services/{service}', [ServiceController::class, 'destroy'])->middleware('role:artisan');
-  Route::get('/bookings', [BookingController::class, 'index']);
-  Route::post('/bookings', [BookingController::class, 'store'])->middleware('role:customer');
-  Route::post('/bookings/{booking}/respond', [BookingController::class, 'respond'])->middleware('role:artisan');
-  Route::post('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->middleware('role:customer');
-  Route::post('/bookings/{booking}/complete', [BookingController::class, 'complete'])->middleware('role:artisan');
-  Route::post('/bookings/{booking}/reviews', [ReviewController::class, 'store'])->middleware('role:customer');
+  Route::prefix('services')->group(function () {
+    Route::put('/{service}', [ServiceController::class, 'update'])->middleware('role:artisan');
+    Route::delete('/{service}', [ServiceController::class, 'destroy'])->middleware('role:artisan');
+  });
+  Route::prefix('bookings')->group(function () {
+    Route::get('/', [BookingController::class, 'index']);
+    Route::post('/', [BookingController::class, 'store'])->middleware('role:customer');
+    Route::post('/{booking}/respond', [BookingController::class, 'respond'])->middleware('role:artisan');
+    Route::post('/{booking}/cancel', [BookingController::class, 'cancel'])->middleware('role:customer');
+    Route::post('/{booking}/complete', [BookingController::class, 'complete'])->middleware('role:artisan');
+    Route::post('/{booking}/reviews', [ReviewController::class, 'store'])->middleware('role:customer');
+  });
   Route::middleware('role:admin')->prefix('admin')->group(function () {
     Route::get('/users', [AdminController::class, 'users']);
     Route::post('/users/{user}/verify-artisan', [AdminController::class, 'verify']);
