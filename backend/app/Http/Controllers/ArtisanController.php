@@ -20,7 +20,7 @@ class ArtisanController extends Controller
         $r->filled('category_id'),
         fn($x) => $x->where('category_id', $r->category_id)
       )
-    )->with('artisanProfile.category')->with('services')->paginate(12);
+    )->with('artisanProfile.category')->with('services')->get();
     return response()->json($q);
   }
   public function show(User $artisan)
