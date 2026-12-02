@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\{AuthController, ArtisanController, ServiceController, BookingController, ReviewController};
+use App\Http\Controllers\{AuthController, ArtisanController, ServiceController, BookingController, ReviewController, AdminController};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -24,4 +24,9 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::post('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->middleware('role:customer');
   Route::post('/bookings/{booking}/complete', [BookingController::class, 'complete'])->middleware('role:artisan');
   Route::post('/bookings/{booking}/reviews', [ReviewController::class, 'store'])->middleware('role:customer');
+  Route::middleware('role:admin')->prefix('admin')->group(function () {
+    Route::get('/users', [AdminController::class, 'users']);
+    Route::post('/users/{user}/verify-artisan', [AdminController::class, 'verify']);
+    Route::patch('/reviews/{review}/visibility', [AdminController::class, 'reviewVisibility']);
+  });
 });
