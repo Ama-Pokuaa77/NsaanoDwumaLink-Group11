@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\{AuthController, ArtisanController, ServiceController};
+use App\Http\Controllers\{AuthController, ArtisanController, ServiceController, BookingController, ReviewController};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -18,4 +18,10 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::post('/services', [ServiceController::class, 'store'])->middleware('role:artisan');
   Route::put('/services/{service}', [ServiceController::class, 'update'])->middleware('role:artisan');
   Route::delete('/services/{service}', [ServiceController::class, 'destroy'])->middleware('role:artisan');
+  Route::get('/bookings', [BookingController::class, 'index']);
+  Route::post('/bookings', [BookingController::class, 'store'])->middleware('role:customer');
+  Route::post('/bookings/{booking}/respond', [BookingController::class, 'respond'])->middleware('role:artisan');
+  Route::post('/bookings/{booking}/cancel', [BookingController::class, 'cancel'])->middleware('role:customer');
+  Route::post('/bookings/{booking}/complete', [BookingController::class, 'complete'])->middleware('role:artisan');
+  Route::post('/bookings/{booking}/reviews', [ReviewController::class, 'store'])->middleware('role:customer');
 });
