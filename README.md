@@ -19,24 +19,24 @@ Kingsley: dashboards, reviews, ratings
 HTML, CSS, JavaScript, PHP and MySQL
 
 ## How to run it on your computer
-Install XAMPP, then start Apache and MySQL in the XAMPP Control Panel.
-Open Git Bash, go to the htdocs folder inside your XAMPP folder, and clone the repo:
+1.Install XAMPP, then start Apache and MySQL in the XAMPP Control Panel.
+2.Open Git Bash, go to the htdocs folder inside your XAMPP folder, and clone the repo:
 git clone https://github.com/Ama-Pokuaa77/NsaanoDwumaLink-Group11.git
-Go into the project folder and copy config/config.sample.php to config/config.php.
-Open http://localhost/phpmyadmin and create a database named nsaano_dwuma_link.
-Open http://localhost/NsaanoDwumaLink-Group11/ in your browser. You should see the heading NsaanoDwumaLink, the PHP version, and the line Database: connected.
+3.Go into the project folder and copy config/config.sample.php to config/config.php.
+4.Open http://localhost/phpmyadmin and create a database named nsaano_dwuma_link.
+5.Open http://localhost/NsaanoDwumaLink-Group11/ in your browser. You should see the heading NsaanoDwumaLink, the PHP version, and the line Database: connected.
 
 
 
 ## Git rules
-Never push directly to main.
-Work on your own branch named feature/your-task.
-Merge only through a pull request that a teammate reviews.
-Write commit messages that say what changed, and commit at the end of each work session.
-Never commit passwords. Only config.sample.php goes on GitHub.
+1.Never push directly to main.
+2.Work on your own branch named feature/your-task.
+3.Merge only through a pull request that a teammate reviews.
+4.Write commit messages that say what changed, and commit at the end of each work session.
+5.Never commit passwords. Only config.sample.php goes on GitHub.
 
 ## Links
 
-GitHub: https://github.com/Ama-Pokuaa77/NsaanoDwumaLink-Group11
-School server: to be added once deployed
-Database owner on the school server: to be added (name only, never the password)
+1.GitHub: https://github.com/Ama-Pokuaa77/NsaanoDwumaLink-Group11
+2.School server: to be added once deployed
+3.Database owner on the school server: to be added (name only, never the password)
