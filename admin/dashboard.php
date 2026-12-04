@@ -13,9 +13,11 @@ requireRole('admin');
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin Dashboard - NsaanoDwumaLink</title>
 </head>
-<body>
-  <h1>Admin Dashboard</h1>
-  <p>Welcome, <?php echo e($_SESSION['full_name']); ?> (admin)</p>
-  <p><a href="<?php echo BASE_URL; ?>/logout.php">Log out</a></p>
+<body style="margin:0;font-family:Arial,sans-serif">
+  <?php require __DIR__ . '/../includes/navbar.php'; ?>
+  <main style="padding:0 16px">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, <?php echo e($_SESSION['full_name']); ?>.</p>
+  </main>
 </body>
 </html>
