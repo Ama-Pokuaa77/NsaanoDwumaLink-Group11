@@ -44,26 +44,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$errors) {
-        $check = $pdo->prepare('SELECT id FROM users WHERE email = ?');
-        $check->execute([$email]);
-        if ($check->fetch()) {
-            $errors[] = 'An account with this email already exists.';
+        try {
+            $check = $pdo->prepare('SELECT id FROM users WHERE email = ?');
+            $check->execute([$email]);
+            if ($check->fetch()) {
+                $errors[] = 'An account with this email already exists.';
+            } else {
+                $insert = $pdo->prepare(
+                    'INSERT INTO users (full_name, email, phone, password_hash, role) VALUES (?, ?, ?, ?, ?)'
+                );
+                $insert->execute([
+                    $full_name,
+                    $email,
+                    $phone !== '' ? $phone : null,
+                    password_hash($password, PASSWORD_DEFAULT),
+                    $role,
+                ]);
+                setFlash('success', 'Account created. Please log in.');
+                redirect('/login.php');
+            }
+        } catch (PDOException $ex) {
+            if ($ex->getCode() === '23000') {
+                // Two people registered the same email at the same moment
+                $errors[] = 'An account with this email already exists.';
+            } else {
+                error_log('Register error: ' . $ex->getMessage());
+                $errors[] = 'Something went wrong on our side. Please try again.';
+            }
         }
-    }
-
-    if (!$errors) {
-        $insert = $pdo->prepare(
-            'INSERT INTO users (full_name, email, phone, password_hash, role) VALUES (?, ?, ?, ?, ?)'
-        );
-        $insert->execute([
-            $full_name,
-            $email,
-            $phone !== '' ? $phone : null,
-            password_hash($password, PASSWORD_DEFAULT),
-            $role,
-        ]);
-        setFlash('success', 'Account created. Please log in.');
-        redirect('/login.php');
     }
 }
 ?>
@@ -73,6 +81,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Register - NsaanoDwumaLink</title>
+  <link rel="stylesheet" href="<?php echo BASE_URL; ?>/assets/css/forms.css">
+  <script src="<?php echo BASE_URL; ?>/assets/js/validate.js" defer></script>
 </head>
 <body style="margin:0;font-family:Arial,sans-serif">
   <?php require __DIR__ . '/includes/navbar.php'; ?>
@@ -80,40 +90,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Create your account</h1>
 
     <?php if ($errors): ?>
-      <ul style="color:#b71c1c">
-        <?php foreach ($errors as $error): ?>
-          <li><?php echo e($error); ?></li>
-        <?php endforeach; ?>
-      </ul>
+      <div class="form-alert" role="alert">
+        <ul>
+          <?php foreach ($errors as $error): ?>
+            <li><?php echo e($error); ?></li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
     <?php endif; ?>
 
-    <form method="post" action="">
+    <form method="post" action="" data-validate data-loading-text="Creating account...">
       <p>
-        <label>Full name<br>
-        <input type="text" name="full_name" value="<?php echo e($full_name); ?>" required></label>
+        <label for="full_name">Full name</label><br>
+        <input type="text" id="full_name" name="full_name" autocomplete="name"
+               value="<?php echo e($full_name); ?>" required>
       </p>
       <p>
-        <label>Email<br>
-        <input type="email" name="email" value="<?php echo e($email); ?>" required></label>
+        <label for="email">Email</label><br>
+        <input type="email" id="email" name="email" autocomplete="email"
+               value="<?php echo e($email); ?>" required>
       </p>
       <p>
-        <label>Phone (optional)<br>
-        <input type="text" name="phone" value="<?php echo e($phone); ?>"></label>
+        <label for="phone">Phone (optional)</label><br>
+        <input type="text" id="phone" name="phone" autocomplete="tel"
+               pattern="[0-9+ \-]{7,20}"
+               data-pattern-message="Use 7 to 20 digits, spaces, + or -."
+               value="<?php echo e($phone); ?>">
       </p>
       <p>
-        <label>I am a<br>
-        <select name="role" required>
+        <label for="role">I am a</label><br>
+        <select id="role" name="role" required>
           <option value="customer" <?php echo $role === 'customer' ? 'selected' : ''; ?>>Customer (I want to hire)</option>
           <option value="worker" <?php echo $role === 'worker' ? 'selected' : ''; ?>>Worker (I offer a service)</option>
-        </select></label>
+        </select>
       </p>
       <p>
-        <label>Password (at least 8 characters)<br>
-        <input type="password" name="password" required></label>
+        <label for="password">Password (at least 8 characters)</label><br>
+        <input type="password" id="password" name="password" minlength="8"
+               autocomplete="new-password" required>
       </p>
       <p>
-        <label>Confirm password<br>
-        <input type="password" name="confirm_password" required></label>
+        <label for="confirm_password">Confirm password</label><br>
+        <input type="password" id="confirm_password" name="confirm_password"
+               data-match="password" autocomplete="new-password" required>
       </p>
       <button type="submit">Register</button>
     </form>

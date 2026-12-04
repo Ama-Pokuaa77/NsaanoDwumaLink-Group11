@@ -1,6 +1,8 @@
 <?php
 /**
  * Connects to MySQL using PDO. Other pages include this file to get $pdo.
+ * If the connection fails, visitors see a friendly message and the real
+ * error goes to the server log.
  * @author Franca
  */
 require_once __DIR__ . '/../config/config.php';
@@ -13,5 +15,7 @@ try {
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
     );
 } catch (PDOException $e) {
-    die('Database connection failed: ' . $e->getMessage());
+    error_log('Database connection failed: ' . $e->getMessage());
+    http_response_code(500);
+    die('Sorry, the site cannot reach its database right now. Please try again in a few minutes.');
 }
