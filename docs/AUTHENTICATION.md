@@ -1,6 +1,6 @@
 # Authentication Strategy
 
-Author: Franca (M1)
+Author: Franca 
 
 ## 1. Overview
 NsaanoDwumaLink uses PHP sessions to keep people logged in. Each account has one role (customer, worker or admin), and that role decides which pages the person can open. All checks happen on the server. The browser checks only make the forms friendlier.
