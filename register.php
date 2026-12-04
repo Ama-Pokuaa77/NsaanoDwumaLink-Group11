@@ -5,6 +5,7 @@
  */
 require_once __DIR__ . '/includes/db.php';
 require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/password_rules.php';
 
 if (isLoggedIn()) {
     redirect(dashboardPath(currentRole()));
@@ -36,8 +37,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!in_array($role, ['customer', 'worker'], true)) {
         $errors[] = 'Please choose a role: customer or worker.';
     }
-    if (strlen($password) < 8) {
-        $errors[] = 'Password must be at least 8 characters.';
+    foreach (passwordRuleErrors($password, $email) as $ruleError) {
+        $errors[] = $ruleError;
     }
     if ($password !== $confirm) {
         $errors[] = 'The two passwords do not match.';
@@ -125,8 +126,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </select>
       </p>
       <p>
-        <label for="password">Password (at least 8 characters)</label><br>
-        <input type="password" id="password" name="password" minlength="8"
+        <label for="password">Password (8 to 72 characters, with a letter and a number)</label><br>
+        <input type="password" id="password" name="password" minlength="8" maxlength="72"
+               pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,72}"
+               data-pattern-message="Use 8 to 72 characters with at least one letter and one number."
                autocomplete="new-password" required>
       </p>
       <p>
