@@ -167,6 +167,7 @@ $artisans = [
                 <article
                     class="card directory-card"
                     data-name="<?php echo e(strtolower($artisan['name'])); ?>"
+                    data-description="<?php echo e(strtolower($artisan['description'])); ?>"
                     data-trade="<?php echo e($artisan['trade']); ?>"
                     data-location="<?php echo e($artisan['location']); ?>"
                     data-price="<?php echo e($artisan['price']); ?>"
@@ -242,12 +243,14 @@ function filterArtisans() {
     let visibleCards = cards.filter(card => {
         const name = card.dataset.name;
         const artisanTrade = card.dataset.trade;
+        const description = card.dataset.description;
         const artisanLocation = card.dataset.location;
         const price = Number(card.dataset.price);
 
         const matchesSearch =
             name.includes(search) ||
-            artisanTrade.toLowerCase().includes(search);
+            artisanTrade.toLowerCase().includes(search) ||
+            description.includes(search);
 
         const matchesTrade =
             !trade || artisanTrade === trade;
