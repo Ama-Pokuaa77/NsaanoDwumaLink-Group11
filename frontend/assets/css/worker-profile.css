@@ -1,0 +1,211 @@
+body {
+    margin: 0;
+    background: #F5F4EF;
+    color: #252B29;
+    font-family: Arial, sans-serif;
+}
+
+.profile-page {
+    max-width: 1150px;
+    margin: auto;
+    padding: 40px 6%;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #153E35;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    min-width: 100px;
+    border-radius: 50%;
+    background: #E8A23A;
+    color: #153E35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.profile-main {
+    flex: 1;
+}
+
+.profile-main h1 {
+    color: #153E35;
+    margin: 10px 0;
+}
+
+.profile-trade {
+    font-weight: 600;
+}
+
+.profile-location,
+.section-description {
+    color: #626B66;
+}
+
+.profile-rating {
+    color: #A66A12;
+    font-weight: bold;
+}
+
+.profile-rating span {
+    color: #626B66;
+    font-weight: normal;
+}
+
+.profile-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.profile-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+.profile-main-content,
+.profile-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.profile-section h2,
+.profile-sidebar h2 {
+    color: #153E35;
+    margin-top: 0;
+}
+
+.profile-section > p {
+    line-height: 1.7;
+}
+
+.experience {
+    border-top: 1px solid #DADDD8;
+    padding-top: 15px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.service-list {
+    margin-top: 20px;
+}
+
+.service-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #DADDD8;
+}
+
+.service-item strong {
+    color: #153E35;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.portfolio-placeholder {
+    min-height: 110px;
+    background: #E8EAE5;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #626B66;
+    font-size: 13px;
+}
+
+.review-item {
+    padding: 16px 0;
+    border-bottom: 1px solid #DADDD8;
+}
+
+.review-heading {
+    display: flex;
+    justify-content: space-between;
+}
+
+.review-heading span {
+    color: #D18A20;
+}
+
+.review-item p {
+    color: #626B66;
+    line-height: 1.6;
+}
+
+.availability-status {
+    display: inline-block;
+    background: #F5F4EF;
+    color: #626B66;
+    padding: 9px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.availability-card p,
+.contact-card p {
+    color: #626B66;
+    line-height: 1.6;
+}
+
+.contact-card .btn {
+    width: 100%;
+}
+
+.profile-footer {
+    background: #252B29;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .profile-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-actions {
+        width: 100%;
+    }
+
+    .profile-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    .service-item {
+        flex-direction: column;
+        gap: 7px;
+    }
+}
