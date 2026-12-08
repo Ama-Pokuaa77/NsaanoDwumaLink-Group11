@@ -1,5 +1,0 @@
-
-# Real database credentials, never commit
-config/config.php
-uploads/*
-!uploads/.gitkeep
