@@ -1,0 +1,183 @@
+/* WORKER DIRECTORY */
+
+.directory-page {
+    max-width: 1200px;
+    margin: auto;
+    padding: 55px 6%;
+}
+
+.directory-heading {
+    margin-bottom: 35px;
+}
+
+.directory-heading h1 {
+    color: #153E35;
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.directory-heading p {
+    color: #626B66;
+}
+
+.filter-panel {
+    background: white;
+    border: 1px solid #DADDD8;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 45px;
+}
+
+.filter-panel label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #252B29;
+}
+
+.search-field {
+    margin-bottom: 22px;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.filter-grid select {
+    cursor: pointer;
+}
+
+.directory-results {
+    margin-bottom: 50px;
+}
+
+.results-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.results-heading h2 {
+    color: #153E35;
+    font-size: 26px;
+}
+
+.results-heading p {
+    color: #626B66;
+    font-size: 14px;
+}
+
+.artisan-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.directory-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.directory-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.artisan-avatar {
+    width: 58px;
+    height: 58px;
+    background: #E8A23A;
+    color: #153E35;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.rating {
+    color: #A66A12;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.artisan-trade {
+    color: #153E35;
+    font-weight: 600;
+    margin: 5px 0;
+}
+
+.artisan-description {
+    color: #626B66;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 45px;
+}
+
+.artisan-details {
+    border-top: 1px solid #DADDD8;
+    padding-top: 15px;
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.artisan-details strong {
+    color: #153E35;
+}
+
+.no-results {
+    text-align: center;
+    padding: 45px 20px;
+    background: white;
+    border-radius: 10px;
+}
+
+.no-results h3 {
+    color: #153E35;
+}
+
+.no-results p {
+    color: #626B66;
+}
+
+@media (max-width: 850px) {
+    .filter-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .artisan-directory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    .directory-page {
+        padding: 35px 5%;
+    }
+
+    .directory-heading h1 {
+        font-size: 30px;
+    }
+
+    .filter-grid,
+    .artisan-directory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
