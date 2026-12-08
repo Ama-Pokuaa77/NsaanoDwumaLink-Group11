@@ -1,0 +1,245 @@
+/* HOMEPAGE */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #252B29;
+    background: #F5F4EF;
+}
+
+.hero {
+    background: #153E35;
+    color: white;
+    padding: 100px 8%;
+}
+
+.hero-content {
+    max-width: 850px;
+    margin: auto;
+}
+
+.eyebrow {
+    color: #E8A23A;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 20px 0;
+}
+
+.hero-content > p {
+    font-size: 17px;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.hero-search {
+    display: flex;
+    gap: 10px;
+    background: white;
+    padding: 8px;
+    border-radius: 8px;
+    margin-top: 30px;
+    max-width: 700px;
+}
+
+.hero-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    padding: 12px;
+    font-size: 15px;
+    outline: none;
+}
+
+.hero-note {
+    font-size: 13px !important;
+    color: #D9E5DF;
+}
+
+.section {
+    padding: 65px 8%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.section-heading h2 {
+    color: #153E35;
+    font-size: 32px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #626B66;
+}
+
+.trade-grid,
+.artisan-grid,
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.trade-card {
+    background: white;
+    padding: 25px 18px;
+    border-radius: 10px;
+    border: 1px solid #DADDD8;
+}
+
+.trade-icon {
+    font-size: 30px;
+}
+
+.trade-card h3 {
+    color: #153E35;
+    margin-bottom: 8px;
+}
+
+.trade-card p,
+.artisan-location {
+    color: #626B66;
+    font-size: 14px;
+}
+
+.featured-section {
+    background: #FFFFFF;
+}
+
+.artisan-grid {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.artisan-card {
+    text-align: left;
+}
+
+.artisan-placeholder {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #E8A23A;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 20px;
+    color: #153E35;
+    margin-bottom: 18px;
+}
+
+.artisan-trade {
+    color: #626B66;
+}
+
+.text-link {
+    color: #153E35;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.how-section {
+    background: #F5F4EF;
+}
+
+.centered {
+    display: block;
+    text-align: center;
+}
+
+.steps-grid {
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 35px;
+}
+
+.step {
+    padding: 20px;
+}
+
+.step-number {
+    color: #E8A23A;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.step h3 {
+    color: #153E35;
+}
+
+.step p {
+    line-height: 1.6;
+    color: #626B66;
+}
+
+.cta-section {
+    background: #153E35;
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.cta-section h2 {
+    font-size: 32px;
+}
+
+.cta-section p {
+    margin-bottom: 25px;
+}
+
+.footer {
+    background: #252B29;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .hero-search {
+        flex-direction: column;
+    }
+
+    .hero-search button {
+        width: 100%;
+    }
+
+    .section {
+        padding: 45px 6%;
+    }
+
+    .trade-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .artisan-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 400px) {
+    .trade-grid {
+        grid-template-columns: 1fr;
+    }
+}

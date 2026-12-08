@@ -1,0 +1,57 @@
+/* Shared form styles: errors, invalid fields, loading button. @author Franca */
+.field-error {
+  display: block;
+  color: #b71c1c;
+  font-size: 0.85em;
+  margin-top: 4px;
+}
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border: 1px solid #b71c1c;
+  background: #fdecea;
+}
+form input,
+form select,
+form textarea {
+  padding: 6px;
+  max-width: 100%;
+}
+form button[type="submit"] {
+  padding: 8px 16px;
+  cursor: pointer;
+}
+form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+form[aria-busy="true"] button[type="submit"]::after {
+  content: "";
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-left: 8px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: nd-spin 0.7s linear infinite;
+}
+@keyframes nd-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Error box shown at the top of a form */
+.form-alert {
+  background: #fdecea;
+  color: #b71c1c;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  max-width: 420px;
+}
+.form-alert ul {
+  margin: 0;
+  padding-left: 18px;
+}
