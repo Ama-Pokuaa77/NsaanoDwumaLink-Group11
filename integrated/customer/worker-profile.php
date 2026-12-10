@@ -58,8 +58,9 @@ page_header($w['full_name']); ?>
             <?php endforeach; ?>
           </select></label><?php field('Preferred date and time', 'scheduled_at', 'datetime-local');
                                 field('Job location', 'location');
-                                field('Details', 'customer_note', 'text'); ?><button class="btn" name="action"
-          value="book">Send booking request</button></form><?php else: ?><p class="muted">Log in
+                                field('Details', 'customer_note', 'text'); ?>
+        <button class="btn" name="action" value="book">Send booking request</button>
+      </form><?php else: ?><p class="muted">Log in
         as a customer to request a booking.</p><a class="btn" href="<?= e(url('login.php')) ?>">Log in</a><?php endif; ?>
   </section>
 </div>

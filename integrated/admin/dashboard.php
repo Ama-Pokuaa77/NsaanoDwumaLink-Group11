@@ -49,16 +49,20 @@ page_header('Admin dashboard'); ?>
         </tr>
       </thead>
       <tbody><?php foreach ($workers as $w): ?><tr>
-            <td><?= e($w['business_name'] ?: $w['full_name']) ?><br><span class="muted"><?= e($w['years_experience']) ?> years
+            <td><?= e($w['business_name'] ?: $w['full_name']) ?><br><span class="muted"><?= e($w['years_experience']) ?>
+                years
                 exp.</span></td>
             <td><?= e($w['email']) ?></td>
             <td><?= e($w['neighborhood'] ?: '—') ?></td>
             <td><?= e($w['verification_status']) ?></td>
             <td>
-              <form class="actions" method="post"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input
-                  type="hidden" name="worker_id" value="<?= $w['id'] ?>"><button class="btn small" name="status"
-                  value="verified">Verify</button><button class="btn small danger" name="status"
-                  value="rejected">Reject</button></form>
+              <?php if ($w['verification_status'] == 'pending'): ?>
+                <form class="actions" method="post"><input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>"><input
+                    type="hidden" name="worker_id" value="<?= $w['id'] ?>"><button class="btn small" name="status"
+                    value="verified">Verify</button><button class="btn small danger" name="status"
+                    value="rejected">Reject</button></form><?php else: ?><span class="muted">No actions available</span>
+              <?php endif; ?>
+
             </td>
           </tr><?php endforeach; ?><?php if (!$workers): ?><tr>
             <td colspan="5" class="empty">No artisan profiles registered.</td>
